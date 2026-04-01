@@ -40,7 +40,16 @@ fn main() {
             .expect("CARGO_MANIFEST_DIR environment variable should be set by cargo."),
     );
 
-    let sdk = cuda_sdk::CudaSdk::new().expect("Cannot create CUDA SDK instance.");
+    let sdk = cuda_sdk::CudaSdk::new().unwrap_or_else(|e| {
+        panic!(
+            "Cannot create CUDA SDK instance: {e}\n\n\
+             `cust_raw` needs a full CUDA Toolkit install (directory containing `include/cuda.h`).\n\
+             Fix: set `CUDA_PATH`, `CUDA_ROOT`, or `CUDA_TOOLKIT_ROOT_DIR` to the toolkit root \
+             (e.g. `/usr/local/cuda` or `/usr/local/cuda-12.8`), or install the toolkit so one of \
+             the default paths exists: `/usr/local/cuda`, `/usr/lib/cuda`, `/opt/cuda` (Linux).\n\n\
+             Note: the NVIDIA driver alone is not enough; you need the toolkit headers for this build."
+        );
+    });
     // Emit metadata for the build script.
     println!("cargo::metadata=root={}", sdk.cuda_root().display());
     println!("cargo::metadata=driver_version={}", sdk.driver_version());
