@@ -1,0 +1,8 @@
+[package]
+name = "device_query"
+version = "0.1.0"
+edition = "2026"
+description = "Lists CUDA devices and their attributes."
+
+[dependencies]
+cust = { path = "../../../crates/cust" }

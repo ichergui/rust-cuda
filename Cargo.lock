@@ -967,6 +967,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "device_query"
+version = "0.1.0"
+dependencies = [
+ "cust",
+]
+
+[[package]]
 name = "diff"
 version = "0.1.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
